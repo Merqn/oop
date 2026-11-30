@@ -1,0 +1,139 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 20px;
+  color: #182230;
+  background: #f5f7fa;
+  font-family: Arial, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  padding: 9px 14px;
+  border: 1px solid #285a91;
+  border-radius: 4px;
+  color: #ffffff;
+  background: #346fae;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #285a91;
+}
+
+button.secondary {
+  border-color: #777777;
+  color: #182230;
+  background: #eeeeee;
+}
+
+.panel {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px;
+  border: 1px solid #c7d0da;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.manager {
+  max-width: 560px;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 24px;
+}
+
+.status-panel {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid #d5dee8;
+  border-radius: 4px;
+  background: #f7f9fc;
+}
+
+.status-panel h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.status-panel p {
+  margin-bottom: 0;
+}
+
+.hint {
+  color: #536273;
+  font-size: 14px;
+}
+
+dialog {
+  width: min(420px, calc(100vw - 32px));
+  padding: 20px;
+  border: 1px solid #8997a6;
+  border-radius: 6px;
+}
+
+dialog::backdrop {
+  background: rgb(20 30 40 / 35%);
+}
+
+form label {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0;
+}
+
+form input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #aeb8c2;
+  border-radius: 4px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.table-scroll {
+  overflow: auto;
+}
+
+.matrix {
+  border-collapse: collapse;
+}
+
+.matrix td {
+  min-width: 48px;
+  padding: 9px 12px;
+  border: 1px solid #8797a8;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.result {
+  overflow-wrap: anywhere;
+  margin-top: 24px;
+  color: #175c35;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+@media (max-width: 560px) {
+  body {
+    margin: 8px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+}

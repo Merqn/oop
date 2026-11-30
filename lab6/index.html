@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab6 — менеджер</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="panel manager">
+    <h1>Лабораторна робота 6</h1>
+    <p>Варіант 1: створення цілочисельної матриці та обчислення її визначника.</p>
+    <button id="open-dialog" type="button">Ввести параметри</button>
+
+    <dialog id="parameters-dialog">
+      <form id="parameters-form">
+        <h2>Параметри матриці</h2>
+        <label>
+          Розмір матриці n × n (від 1 до 100)
+          <input id="n" type="number" min="1" max="100" step="1" value="4" required>
+        </label>
+        <label>
+          Мінімальне значення Min
+          <input id="min" type="number" min="-1000" max="1000" step="1" value="-9" required>
+        </label>
+        <label>
+          Максимальне значення Max
+          <input id="max" type="number" min="-1000" max="1000" step="1" value="9" required>
+        </label>
+        <div class="actions">
+          <button type="submit">Виконати</button>
+          <button id="cancel" type="button" class="secondary">Скасувати</button>
+        </div>
+      </form>
+    </dialog>
+
+    <section class="status-panel" aria-live="polite">
+      <h2>Стан роботи</h2>
+      <p id="status">Очікується введення параметрів.</p>
+      <p class="hint">Після запуску відкриються окремі вікна Object2 та Object3.</p>
+    </section>
+  </main>
+  <script type="module" src="./lab6.js"></script>
+</body>
+</html>
