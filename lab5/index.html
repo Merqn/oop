@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab5</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="application">
+    <nav id="menubar" class="menu-bar" aria-label="Головне меню"></nav>
+
+    <div id="toolbar" class="toolbar" role="toolbar" aria-label="Інструменти малювання"></div>
+
+    <section class="workspace" aria-label="Робоче поле редактора">
+      <div class="canvas-frame">
+        <canvas id="editor-canvas" width="1000" height="620"></canvas>
+      </div>
+      <div id="status" role="status">Об’єктів: 0 / 113</div>
+    </section>
+
+    <dialog id="help-dialog">
+      <p>Графічний редактор ЛР5. Оберіть інструмент на панелі або в меню «Об’єкти».</p>
+      <form method="dialog"><button type="submit">Закрити</button></form>
+    </dialog>
+
+    <dialog id="table-dialog" class="table-dialog" aria-label="Таблиця графічних об’єктів"></dialog>
+    <input id="csv-file" type="file" accept=".csv,text/csv" hidden>
+  </main>
+
+  <script type="module" src="./Lab5.js"></script>
+</body>
+</html>
