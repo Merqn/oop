@@ -23,6 +23,17 @@ export class MyTable {
     tableContainer.className = 'table-scroll';
     const table = document.createElement('table');
     table.className = 'objects-table';
+    table.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+      const tableRow = event.target.closest('tr[data-index]');
+      if (!tableRow || !table.contains(tableRow)) return;
+
+      const index = Number(tableRow.dataset.index);
+      if (!Number.isInteger(index)) return;
+
+      this.selectedIndex = index;
+      this.onSelect(index);
+    });
     const header = document.createElement('thead');
     const headerRow = document.createElement('tr');
     ['Назва', 'x1', 'y1', 'x2', 'y2'].forEach((label) => {
@@ -67,10 +78,6 @@ export class MyTable {
         const cell = document.createElement('td');
         cell.textContent = String(value);
         tableRow.appendChild(cell);
-      });
-      tableRow.addEventListener('click', () => {
-        this.selectedIndex = row.index;
-        this.onSelect(row.index);
       });
       this.body.appendChild(tableRow);
     });
