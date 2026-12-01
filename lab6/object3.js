@@ -11,30 +11,14 @@ channel.addEventListener('message', (event) => {
   if (!message || message.sessionId !== sessionId) return;
 
   if (message.type === 'calculate-determinant' && message.target === 'object3') {
-    calculateFromClipboard(message.matrix);
+    calculateMatrix(message.matrix);
   } else if (message.type === 'manager-closing') {
     channel.close();
     window.close();
   }
 });
 
-async function calculateFromClipboard(fallbackMatrix) {
-  let matrix = fallbackMatrix;
-  let sourceMessage = 'Використано матрицю, отриману від Lab6.';
-
-  try {
-    const text = await navigator.clipboard.readText();
-    const clipboardMatrix = parseClipboardMatrix(text);
-    if (clipboardMatrix) {
-      matrix = clipboardMatrix;
-      sourceMessage = 'Матрицю зчитано з буфера обміну.';
-    } else {
-      sourceMessage = 'Дані буфера не відповідають поточному сеансу; використано матрицю від Lab6.';
-    }
-  } catch {
-    sourceMessage = 'Буфер обміну недоступний; використано матрицю, отриману від Lab6.';
-  }
-
+function calculateMatrix(matrix) {
   if (!isValidMatrix(matrix)) {
     reportError('Отримано матрицю некоректного формату.');
     return;
@@ -42,7 +26,7 @@ async function calculateFromClipboard(fallbackMatrix) {
 
   try {
     const determinant = calculateDeterminant(matrix).toString();
-    resultStatus.textContent = sourceMessage;
+    resultStatus.textContent = 'Матрицю отримано від Lab6.';
     determinantElement.textContent = `Визначник: ${determinant}`;
     channel.postMessage({
       type: 'determinant-result',
@@ -53,20 +37,6 @@ async function calculateFromClipboard(fallbackMatrix) {
   } catch (error) {
     reportError(error.message);
   }
-}
-
-function parseClipboardMatrix(text) {
-  const [header, ...lines] = text.trim().split(/\r?\n/);
-  const match = /^#Lab6:([^:]+):(\d+)$/.exec(header || '');
-  if (!match || match[1] !== sessionId) return null;
-
-  const size = Number(match[2]);
-  if (!Number.isInteger(size) || size < 1 || size > 100 || lines.length !== size) return null;
-  const matrix = lines.map((line) => line.split('\t').map((value) => {
-    if (!/^-?\d+$/.test(value.trim())) return NaN;
-    return Number(value.trim());
-  }));
-  return isValidMatrix(matrix) && matrix.length === size ? matrix : null;
 }
 
 function isValidMatrix(matrix) {

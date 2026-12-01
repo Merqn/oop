@@ -11,7 +11,6 @@ let object2Ready = false;
 let object3Ready = false;
 let pendingParameters = null;
 let matrix = null;
-let matrixSize = null;
 
 document.querySelector('#open-dialog').addEventListener('click', () => dialog.showModal());
 document.querySelector('#cancel').addEventListener('click', () => dialog.close());
@@ -35,7 +34,6 @@ form.addEventListener('submit', (event) => {
   object3Ready = false;
   pendingParameters = parameters;
   matrix = null;
-  matrixSize = parameters.n;
 
   dialog.close();
   object2Window = openChild('object2.html', 'lab6-object2');
@@ -66,10 +64,6 @@ channel.addEventListener('message', (event) => {
     object3Ready = true;
     sendMatrixWhenReady();
   } else if (message.type === 'matrix-generated') {
-    if (!isValidMatrix(message.matrix, matrixSize)) {
-      status.textContent = 'Object2 передав матрицю некоректного формату.';
-      return;
-    }
     matrix = message.matrix;
     status.textContent = 'Матрицю отримано від Object2. Передавання Object3...';
     sendMatrixWhenReady();
@@ -139,17 +133,6 @@ function sendMatrixWhenReady() {
   });
   matrix = null;
   status.textContent = 'Матрицю передано Object3 для обчислення визначника.';
-}
-
-function isValidMatrix(value, size) {
-  return Number.isInteger(size) &&
-    Array.isArray(value) &&
-    value.length === size &&
-    value.every((row) =>
-      Array.isArray(row) &&
-      row.length === size &&
-      row.every((cell) => Number.isSafeInteger(cell))
-    );
 }
 
 window.addEventListener('beforeunload', () => {
