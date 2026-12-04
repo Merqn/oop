@@ -131,9 +131,9 @@ export class AppController {
     const stats = this.registry.getStatistics(this.selectedGroup);
     this.documentRoot.querySelector('#student-count').textContent = String(stats.count);
     this.documentRoot.querySelector('#group-average').textContent =
-      stats.average === null ? '—' : `${stats.average.toFixed(1)} / 100`;
+      stats.average === null ? '-' : `${stats.average.toFixed(1)} / 100`;
     this.documentRoot.querySelector('#success-rate').textContent =
-      stats.successRate === null ? '—' : `${stats.successRate.toFixed(1)}%`;
+      stats.successRate === null ? '-' : `${stats.successRate.toFixed(1)}%`;
     this.documentRoot.querySelector('#debtor-count').textContent = String(stats.debtors);
   }
 }
